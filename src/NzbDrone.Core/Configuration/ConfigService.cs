@@ -122,6 +122,12 @@ namespace NzbDrone.Core.Configuration
             set { SetValue("ListSyncLevel", value); }
         }
 
+        public int ListSyncTag
+        {
+            get { return GetValueInt("ListSyncTag"); }
+            set { SetValue("ListSyncTag", value); }
+        }
+
         public string ImportExclusions
         {
             get { return GetValue("ImportExclusions", string.Empty); }
