@@ -62,6 +62,7 @@ namespace NzbDrone.Core.Configuration
         string WhitelistedHardcodedSubs { get; set; }
 
         string ListSyncLevel { get; set; }
+        int ListSyncTag { get; set; }
 
         // Metadata Provider
         TMDbCountryCode CertificationCountry { get; set; }

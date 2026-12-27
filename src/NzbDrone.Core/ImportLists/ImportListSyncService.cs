@@ -193,6 +193,7 @@ namespace NzbDrone.Core.ImportLists
             var moviesInLibrary = _movieService.GetAllMovies();
 
             var moviesToUpdate = new List<Movie>();
+            var listSyncTag = _configService.ListSyncTag;
 
             foreach (var movie in moviesInLibrary)
             {
@@ -210,6 +211,11 @@ namespace NzbDrone.Core.ImportLists
                         case "keepAndUnmonitor":
                             _logger.Info("{0} was in your library, but not found in your lists --> Keeping in library but Unmonitoring it", movie);
                             movie.Monitored = false;
+                            moviesToUpdate.Add(movie);
+                            break;
+                        case "keepAndTag" when listSyncTag > 0 && !movie.Tags.Contains(listSyncTag):
+                            _logger.Info("{0} was in your library, but not found in your lists --> Keeping in library but tagging it", movie);
+                            movie.Tags.Add(listSyncTag);
                             moviesToUpdate.Add(movie);
                             break;
                         case "removeAndKeep":

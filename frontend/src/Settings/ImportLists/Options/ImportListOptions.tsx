@@ -40,6 +40,12 @@ const cleanLibraryLevelOptions: EnhancedSelectInputValue<string>[] = [
     },
   },
   {
+    key: 'keepAndTag',
+    get value() {
+      return translate('KeepAndTagMovie');
+    },
+  },
+  {
     key: 'removeAndKeep',
     get value() {
       return translate('RemoveMovieAndKeepFiles');
@@ -74,7 +80,7 @@ function ImportListOptions({
     hasSettings,
   } = useSelector(createSettingsSectionSelector(SECTION));
 
-  const { listSyncLevel } = settings;
+  const { listSyncLevel, listSyncTag } = settings;
 
   const onInputChange = useCallback(
     ({ name, value }: { name: string; value: unknown }) => {
@@ -125,6 +131,22 @@ function ImportListOptions({
               {...listSyncLevel}
             />
           </FormGroup>
+
+          {listSyncLevel.value === 'keepAndTag' ? (
+            <FormGroup
+              advancedSettings={showAdvancedSettings}
+              isAdvanced={true}
+            >
+              <FormLabel>{translate('ListSyncTag')}</FormLabel>
+              <FormInputGroup
+                type={inputTypes.TAG}
+                name="listSyncTag"
+                helpText={translate('ListSyncTagHelpText')}
+                onChange={onInputChange}
+                {...listSyncTag}
+              />
+            </FormGroup>
+          ) : null}
         </Form>
       ) : null}
     </FieldSet>
